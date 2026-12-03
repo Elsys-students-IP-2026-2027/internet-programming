@@ -1,0 +1,11 @@
+### Get the current user session info
+GET http://localhost:8083/UserServlet
+Accept: text/html
+###
+
+
+### Post a new username
+POST http://127.0.0.1:8083/UserServlet
+Content-Type: application/x-www-form-urlencoded
+
+username=Alice

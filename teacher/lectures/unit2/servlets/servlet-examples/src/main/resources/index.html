@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>FormData Test</h2>
+<input type="file" id="fileInput" />
+<button id="wrongBtn">Send WRONG request</button>
+<button id="rightBtn">Send RIGHT request</button>
+
+<script>
+    const fileInput = document.getElementById("fileInput");
+
+    document.getElementById("wrongBtn").onclick = () => {
+        const formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+        formData.append("username", "neo");
+
+        fetch("http://localhost:8083/upload", {
+            method: "POST",
+            headers: {
+                "Content-Type": "multipart/form-data"
+            },
+            body: formData,
+        });
+    };
+
+    document.getElementById("rightBtn").onclick = () => {
+        const formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+        formData.append("username", "neo");
+
+        fetch("http://localhost:8083/upload", {
+            method: "POST",
+            body: formData,
+        });
+    };
+</script>
+</body>
+</html>
